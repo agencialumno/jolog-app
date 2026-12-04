@@ -701,6 +701,7 @@
 <style>
 	.order-detail {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 18px;
 	}
 
@@ -724,6 +725,7 @@
 
 	.detail-header {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 4px;
 	}
 	.title-row {
@@ -829,6 +831,7 @@
 		border-radius: var(--radius);
 		padding: 18px;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 14px;
 	}
 	.info-card h2 {
@@ -840,7 +843,7 @@
 
 	.info-grid {
 		display: grid;
-		grid-template-columns: 120px 1fr;
+		grid-template-columns: fit-content(40%) minmax(0, 1fr);
 		gap: 10px 14px;
 		margin: 0;
 		font-size: 0.95rem;
@@ -860,6 +863,7 @@
 		font-weight: 400;
 	}
 	.price-val {
+		white-space: nowrap;
 		color: var(--color-primary);
 		font-size: 1.15rem;
 		font-weight: 800;
@@ -872,6 +876,7 @@
 		border-radius: var(--radius);
 		padding: 16px;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 12px;
 	}
 	.timer-row {
@@ -995,11 +1000,13 @@
 		padding: 10px 0;
 	}
 	.stars-row {
+		max-width: 100%;
 		display: flex;
-		gap: 6px;
+		gap: 2px;
 		align-items: center;
 	}
 	.star-btn {
+		min-width: 0;
 		background: none;
 		border: none;
 		padding: 4px;
@@ -1021,6 +1028,7 @@
 		color: #d97706;
 	}
 	.star-icon {
+		max-width: 100%;
 		fill: currentColor;
 		display: block;
 	}
@@ -1033,6 +1041,7 @@
 	}
 	.comment-box {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 6px;
 	}
 	.comment-box label {
@@ -1091,6 +1100,7 @@
 	/* Nota Fiscal */
 	.invoice-card {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 14px;
 	}
 	.invoice-content {
@@ -1228,6 +1238,7 @@
 
 	.skeleton-wrapper {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 14px;
 	}
 	.skeleton-line,
@@ -1260,6 +1271,7 @@
 		width: 100%;
 		overflow: hidden;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
 	}
 	.dialog-header {

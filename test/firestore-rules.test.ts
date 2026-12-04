@@ -174,3 +174,11 @@ describe('avaliacao', () => {
 		await assertFails(setDoc(doc(ana, 'reviews/b1'), { ...review(), bonus: 100 }));
 	});
 });
+
+describe('adminAudit', () => {
+	it('nem o admin le ou escreve pelo app', async () => {
+		const db = ctx('adm', 'admin');
+		await assertFails(getDoc(doc(db, 'adminAudit/a1')));
+		await assertFails(setDoc(doc(db, 'adminAudit/a1'), { action: 'role_change' }));
+	});
+});

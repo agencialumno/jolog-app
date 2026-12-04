@@ -141,6 +141,7 @@
 	}
 	.property-details {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 2px;
 		flex: 1;
 		min-width: 0;
@@ -171,11 +172,13 @@
 	}
 	form {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 16px;
 		margin-top: 16px;
 	}
 	label {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 6px;
 		font-weight: 600;
 		font-size: 14px;
@@ -205,20 +208,24 @@
 		margin: 8px 0 0;
 	}
 	.bar {
+		flex-wrap: wrap;
 		display: flex;
 		align-items: center;
 		gap: 12px;
 		margin-top: 8px;
 	}
 	.tot {
+		min-width: max-content;
 		flex: 1;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 	}
 	.tot small {
 		color: var(--color-muted);
 		font-weight: 400;
 	}
 	.tot b {
+		white-space: nowrap;
 		font-size: 20px;
 		color: var(--color-primary);
 	}

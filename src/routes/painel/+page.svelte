@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import UsersAdmin from '../../lib/components/UsersAdmin.svelte';
 	import { api, getAuthUser, photoObjectUrl } from '../../lib/api';
 	import { logout } from '../../lib/auth/session.svelte';
 	import { formatBRL, timeLabel } from '../../lib/ui/dates';
@@ -52,7 +53,7 @@
 		uid: string;
 		name: string;
 		phone: string | null;
-		role: string;
+		role: string | null;
 	}
 
 	interface ChecklistCatalogItem {
@@ -99,12 +100,6 @@
 	// Formulário de novo item no checklist
 	let newChecklistLabel = $state('');
 	let savingChecklist = $state(false);
-
-	// Formulário de promoção de usuário
-	let promoUid = $state('');
-	let promoRole = $state<'equipe' | 'cliente' | 'admin'>('equipe');
-	let savingRole = $state(false);
-	let roleSuccess = $state('');
 
 	async function loadAll() {
 		loading = true;
@@ -263,27 +258,6 @@
 			item.active = !item.active;
 		} catch {
 			alert('Falha ao alterar item.');
-		}
-	}
-
-	async function handlePromoteUser(e: SubmitEvent) {
-		e.preventDefault();
-		if (!promoUid.trim() || savingRole) return;
-		savingRole = true;
-		roleSuccess = '';
-		try {
-			await api(`/api/admin/users/${promoUid.trim()}/role`, {
-				method: 'POST',
-				body: JSON.stringify({ role: promoRole })
-			});
-			roleSuccess = `Papel alterado para "${promoRole}" com sucesso!`;
-			promoUid = '';
-			const uRes = await api<StaffUser[]>('/api/admin/users');
-			staffList = uRes;
-		} catch (err) {
-			alert(err instanceof Error ? err.message : 'Falha ao alterar papel do usuário.');
-		} finally {
-			savingRole = false;
 		}
 	}
 
@@ -601,30 +575,7 @@
 				</div>
 			</div>
 
-			<div class="promote-box">
-				<h2>Gerenciar Papel de Usuário</h2>
-				<p class="sub-txt">Promova uma conta existente para o papel de "equipe" ou "admin".</p>
-
-				{#if roleSuccess}
-					<div class="alert alert-success">{roleSuccess}</div>
-				{/if}
-
-				<form onsubmit={handlePromoteUser} class="promo-form">
-					<label for="uid-input">UID ou E-mail da conta:</label>
-					<input id="uid-input" type="text" placeholder="Ex: H5oarHwPGVbIRIxH2lc7..." bind:value={promoUid} required />
-
-					<label for="role-select">Atribuir Papel:</label>
-					<select id="role-select" bind:value={promoRole}>
-						<option value="equipe">Equipe (acesso mobile a serviços atribuídos)</option>
-						<option value="admin">Administrador (acesso a este painel)</option>
-						<option value="cliente">Cliente (usuário padrão)</option>
-					</select>
-
-					<button type="submit" class="btn btn-primary" disabled={savingRole}>
-						{savingRole ? 'Salvando…' : 'Atualizar Papel'}
-					</button>
-				</form>
-			</div>
+			<UsersAdmin onloaded={(list) => (staffList = list)} />
 		</div>
 
 		<!-- TAB 4: ITENS DE VISTORIA -->
@@ -1105,7 +1056,7 @@
 
 	.laundry-cards {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
 		gap: 16px;
 	}
 
@@ -1171,13 +1122,13 @@
 
 	.team-layout {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 		gap: 24px;
 	}
 
 	@media (max-width: 768px) {
 		.team-layout {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 
@@ -1214,27 +1165,6 @@
 		font-weight: 700;
 	}
 
-	.promote-box {
-		background: #fff;
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-md);
-		padding: 18px;
-	}
-
-	.promo-form {
-		display: flex;
-		flex-direction: column;
-		gap: 10px;
-		margin-top: 12px;
-	}
-
-	.promo-form input,
-	.promo-form select {
-		padding: 10px;
-		border: 1px solid var(--color-border);
-		border-radius: 4px;
-	}
-
 	.checklist-mgmt {
 		display: flex;
 		flex-direction: column;
@@ -1269,6 +1199,7 @@
 	}
 
 	.catalog-item {
+		gap: 8px;
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
@@ -1282,6 +1213,7 @@
 	}
 
 	.btn-toggle {
+		flex-shrink: 0;
 		background: #f0f0f2;
 		border: 1px solid var(--color-border);
 		padding: 4px 10px;
@@ -1344,7 +1276,7 @@
 
 	.detail-grid {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 		gap: 16px;
 		background: #fafafa;
 		padding: 14px;
@@ -1441,6 +1373,7 @@
 	}
 
 	.inspection-results li {
+		flex-wrap: wrap;
 		display: flex;
 		align-items: center;
 		gap: 8px;
@@ -1450,11 +1383,13 @@
 	}
 
 	.it-res.ok {
+		flex-shrink: 0;
 		color: #2e7d32;
 		font-weight: 700;
 	}
 
 	.it-res.problem {
+		flex-shrink: 0;
 		color: #c62828;
 		font-weight: 700;
 	}
@@ -1513,6 +1448,7 @@
 
 	.modal-title {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 6px;
 		margin-bottom: 14px;
 	}
@@ -1559,10 +1495,10 @@
 			bottom: 0;
 			z-index: 20;
 			display: grid;
-			grid-template-columns: repeat(4, 1fr);
+			grid-template-columns: repeat(4, minmax(0, 1fr));
 			gap: 0;
 			margin: 0;
-			padding: 0 0 env(safe-area-inset-bottom);
+			padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 			background: #fff;
 			border-top: 1px solid var(--color-border);
 			border-bottom: none;
@@ -1598,7 +1534,7 @@
 		/* Filtros lado a lado, sem estourar a largura */
 		.filter-bar {
 			display: grid;
-			grid-template-columns: 1fr 1fr;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 			gap: 8px;
 			padding: 10px;
 			margin-bottom: 12px;
@@ -1626,11 +1562,13 @@
 
 		.booking-cards {
 			display: grid;
+			grid-template-columns: minmax(0, 1fr);
 			gap: 10px;
 		}
 
 		.b-card {
 			display: grid;
+			grid-template-columns: minmax(0, 1fr);
 			gap: 6px;
 			width: 100%;
 			min-height: 0;
@@ -1673,7 +1611,7 @@
 		}
 
 		.laundry-cards {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 			gap: 10px;
 		}
 
@@ -1691,8 +1629,6 @@
 			flex-direction: column;
 		}
 
-		.promote-box,
-		.promo-form,
 		.checklist-form-box,
 		.catalog-list {
 			min-width: 0;
@@ -1709,7 +1645,8 @@
 			max-height: none;
 			height: 100%;
 			border-radius: 0;
-			padding: calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 16px);
+			padding: calc(env(safe-area-inset-top) + 12px) max(14px, env(safe-area-inset-right))
+				calc(env(safe-area-inset-bottom) + 16px) max(14px, env(safe-area-inset-left));
 		}
 
 		.modal-header {
@@ -1718,7 +1655,7 @@
 		}
 
 		.detail-grid {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 			gap: 12px;
 		}
 	}

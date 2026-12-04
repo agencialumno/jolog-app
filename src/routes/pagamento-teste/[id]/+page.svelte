@@ -5,6 +5,7 @@
 	import { formatBRL } from '../../../lib/ui/dates';
 
 	interface PaymentInfo {
+		productionTestMode: boolean;
 		providerId: string;
 		bookingId: string;
 		serviceType: 'cleaning' | 'laundry' | 'inspection';
@@ -109,7 +110,11 @@
 	<title>Simulação de Pagamento (Ambiente de Testes) - Jolog</title>
 </svelte:head>
 
-<section class="test-payment">
+{#if info?.productionTestMode}
+	<div class="prod-banner" role="alert">MODO DE TESTE EM PRODUÇÃO</div>
+{/if}
+
+<section class="test-payment" class:with-banner={info?.productionTestMode}>
 	<div class="test-badge">
 		<span class="dot"></span>
 		Ambiente de Testes (Fake Payments)
@@ -194,6 +199,23 @@
 		margin: 0 auto;
 	}
 
+	.prod-banner {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		z-index: 1000;
+		background: var(--color-primary);
+		color: #fff;
+		text-align: center;
+		font-weight: 800;
+		padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+	}
+
+	.with-banner {
+		padding-top: 48px;
+	}
+
 	.test-badge {
 		display: inline-flex;
 		align-items: center;
@@ -257,7 +279,7 @@
 
 	.details-list {
 		display: grid;
-		grid-template-columns: auto 1fr;
+		grid-template-columns: fit-content(40%) minmax(0, 1fr);
 		gap: 8px 12px;
 		margin: 0 0 16px;
 		font-size: 0.9rem;
@@ -270,10 +292,11 @@
 	.details-list dd {
 		margin: 0;
 		font-weight: 600;
-		word-break: break-all;
+		overflow-wrap: anywhere;
 	}
 
 	.status-pill {
+		white-space: nowrap;
 		display: inline-block;
 		padding: 2px 8px;
 		border-radius: 4px;

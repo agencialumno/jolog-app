@@ -57,7 +57,8 @@
 		flex-direction: column;
 		min-height: 100vh;
 		min-height: 100dvh;
-		padding: calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px);
+		padding: calc(env(safe-area-inset-top) + 16px) max(16px, env(safe-area-inset-right))
+			calc(env(safe-area-inset-bottom) + 16px) max(16px, env(safe-area-inset-left));
 		max-width: 560px;
 		margin: 0 auto;
 		box-sizing: border-box;
@@ -117,7 +118,8 @@
 	@media (max-width: 768px) {
 		.safe.wide {
 			max-width: 100%;
-			padding: calc(env(safe-area-inset-top) + 10px) 10px calc(env(safe-area-inset-bottom) + 74px);
+			padding: calc(env(safe-area-inset-top) + 10px) max(10px, env(safe-area-inset-right))
+				calc(env(safe-area-inset-bottom) + 74px) max(10px, env(safe-area-inset-left));
 		}
 		.card.wide-card {
 			padding: 14px 14px 16px;

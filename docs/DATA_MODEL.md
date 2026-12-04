@@ -15,6 +15,7 @@ Escrita sensivel so pelo servidor (Admin SDK). Regras em `firestore.rules`, test
 | `inspectionChecklistItems` | auto | `label`, `active`, `position` | logado | nunca (admin via API) |
 | `paymentEvents` | `event_id` do provedor | `receivedAt` | ninguem | nunca |
 | `slotLocks` | `t{equipe}_{YYYY-MM-DDTHH}` (UTC) | `bookingId`, `team`, `expiresAt`, `hour` | ninguem | nunca |
+| `adminAudit` | auto | `action` (`role_change`), `actorUid`, `targetUid`, `fromRole` (null = sem papel), `toRole`, `createdAt` | ninguem | nunca |
 
 ## Dados embutidos no booking
 

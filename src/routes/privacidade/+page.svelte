@@ -100,6 +100,7 @@
 <style>
 	.legal-page {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 16px;
 	}
 	.nav-back {
@@ -130,6 +131,7 @@
 		line-height: 1.6;
 		color: var(--color-text);
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 12px;
 	}
 	.legal-body h2 {

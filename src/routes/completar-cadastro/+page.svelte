@@ -146,6 +146,7 @@
 <style>
 	.onboarding {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 12px;
 	}
 	h1 {
@@ -159,15 +160,17 @@
 	}
 	form {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 14px;
 	}
 	.row {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 		gap: 10px;
 	}
 	.field {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 6px;
 		font-weight: 600;
 		font-size: 14px;
@@ -177,6 +180,7 @@
 		padding: 0;
 		margin: 4px 0 0;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 8px;
 	}
 	.bedrooms-fieldset legend {
@@ -186,7 +190,7 @@
 	}
 	.bedrooms-opts {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 		gap: 10px;
 	}
 	.opt {
