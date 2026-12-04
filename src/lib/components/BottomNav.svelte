@@ -52,7 +52,7 @@
 		bottom: calc(env(safe-area-inset-bottom) + 12px);
 		width: min(360px, calc(100% - 32px));
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 4px;
 		padding: 6px;
 		background: #fff;
@@ -61,7 +61,7 @@
 		z-index: 10;
 	}
 	nav.two-cols {
-		grid-template-columns: repeat(2, 1fr);
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		width: min(280px, calc(100% - 32px));
 	}
 	a {

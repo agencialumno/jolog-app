@@ -1,17 +1,27 @@
 import type { Customer, PaymentEvent, PaymentLink, PaymentProvider, PixCharge } from './types';
 
+export const isProductionEnv = () => process.env.VERCEL_ENV === 'production' || process.env.NODE_ENV === 'production';
+
+/** Liberacao temporaria de pre-lancamento: exige as DUAS envs (ver docs/SETUP.md). */
+export const isProductionFakeAllowed = () =>
+	process.env.PAYMENTS_MODE === 'fake' && process.env.FAKE_PAYMENTS_ALLOW_PRODUCTION === 'true';
+
+function blockFakeInProduction(): never {
+	const msg = 'CRITICAL: Fake payment provider cannot be used in production!';
+	console.error(msg);
+	throw new Error(msg);
+}
+
 export function assertNotProduction() {
-	if (process.env.VERCEL_ENV === 'production' || process.env.NODE_ENV === 'production') {
-		const msg = 'CRITICAL: Fake payment provider cannot be used in production!';
-		console.error(msg);
-		throw new Error(msg);
-	}
+	if (!isProductionEnv()) return;
+	if (!isProductionFakeAllowed()) blockFakeInProduction();
+	console.warn('WARNING: FAKE PAYMENTS IN USE IN PRODUCTION (FAKE_PAYMENTS_ALLOW_PRODUCTION=true). Remove before launch.');
 }
 
 /**
  * Provedor de pagamento FAKE para testes e desenvolvimento local sem conta Asaas.
  * Gera IDs 'fake_<uuid>', Pix copia e cola 'PIX-FAKE-...' e link para '/pagamento-teste/<id>'.
- * Possui trava estrita de seguranca que lanca erro se executado em ambiente de producao.
+ * Lanca erro em producao, salvo liberacao explicita de pre-lancamento (isProductionFakeAllowed).
  */
 export class FakePaymentProvider implements PaymentProvider {
 	async createPixCharge(i: {
@@ -51,7 +61,8 @@ export class FakePaymentProvider implements PaymentProvider {
 	}
 
 	parseWebhook(headers: Headers, rawBody: string): PaymentEvent {
-		assertNotProduction();
+		// O webhook fake nao tem autenticacao: fica bloqueado em producao mesmo com a liberacao.
+		if (isProductionEnv()) blockFakeInProduction();
 		let b: {
 			type?: string;
 			providerId?: string;

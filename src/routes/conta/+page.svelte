@@ -178,6 +178,7 @@
 <style>
 	.conta {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 18px;
 	}
 	h1 {
@@ -188,6 +189,7 @@
 	}
 	.card-section {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 10px;
 		padding: 16px;
 		background: var(--color-surface);
@@ -213,7 +215,7 @@
 	}
 	.details {
 		display: grid;
-		grid-template-columns: 100px 1fr;
+		grid-template-columns: fit-content(35%) minmax(0, 1fr);
 		gap: 8px 14px;
 		margin: 4px 0 0;
 	}
@@ -229,6 +231,7 @@
 	}
 	.property-box {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 2px;
 		margin-top: 4px;
 	}
@@ -248,6 +251,7 @@
 
 	.legal-links {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 6px;
 	}
 	.legal-item {
@@ -273,6 +277,7 @@
 
 	.actions {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 10px;
 		margin-top: 8px;
 	}
@@ -328,6 +333,7 @@
 		max-width: 400px;
 		width: 100%;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 14px;
 		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
 	}

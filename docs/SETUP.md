@@ -63,3 +63,20 @@ Dispara em tag `v*` ou manualmente (Actions > Release > Run workflow). Um job `v
 - **Android:** gera **APK** (instalar direto no celular) e **AAB** (primeiro upload manual na Play), assinados com a **keystore de release** (secrets `ANDROID_*`), e publica os dois como artifacts por **7 dias** (aba Summary da execucao). **Nada e enviado a Google Play.** O ponto onde o upload entraria esta marcado com um comentario `FUTURO - Google Play` no YAML.
 - **Pre-requisito:** a pasta `android/` precisa estar no repositorio (`bunx cap add android` e commit); o job falha com essa instrucao se faltar.
 - **Atencao:** em repositorio publico, artifacts podem ser baixados por qualquer conta GitHub logada. APK/AAB nao contem a keystore, mas sao o binario do app.
+
+## Remover antes do lancamento
+
+Para testar o fluxo de pagamento no Vercel de producao antes do lancamento (sem clientes reais), defina nas variaveis de ambiente do Vercel e faca um novo deploy:
+
+| Env                              | Valor  |
+| -------------------------------- | ------ |
+| `PAYMENTS_MODE`                  | `fake` |
+| `FAKE_PAYMENTS_ALLOW_PRODUCTION` | `true` |
+
+**Antes do lancamento, apague as duas** e faca um novo deploy. Enquanto estiverem ativas:
+
+- qualquer conta de cliente consegue marcar o proprio pedido como pago sem pagar;
+- as notas fiscais emitidas sao falsas;
+- o webhook de pagamento fake continua bloqueado; a simulacao e feita apenas por `/pagamento-teste/<id>`, com login do dono do pedido ou admin.
+
+Pedidos, pagamentos e notas criados nesses testes ficam no Firestore e no Blob: apague-os antes do lancamento.

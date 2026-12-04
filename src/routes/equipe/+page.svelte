@@ -619,6 +619,8 @@
 	}
 
 	.item-top {
+		flex-wrap: wrap;
+		gap: 6px;
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
@@ -904,7 +906,7 @@
 
 	.photo-grid {
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 8px;
 	}
 

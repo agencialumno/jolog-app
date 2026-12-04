@@ -100,11 +100,13 @@
 	}
 	form {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 14px;
 		margin-top: 20px;
 	}
 	label {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 6px;
 		font-weight: 600;
 		font-size: 14px;
@@ -135,6 +137,7 @@
 	.pw {
 		position: relative;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 	}
 	.pw input {
 		padding-right: 96px;

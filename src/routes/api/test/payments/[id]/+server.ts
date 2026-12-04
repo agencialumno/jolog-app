@@ -2,6 +2,7 @@ import { error, json } from '@sveltejs/kit';
 import { requireRole } from '../../../../../lib/server/auth';
 import { adminDb } from '../../../../../lib/server/firebase';
 import { isFakePayments, invoiceProvider } from '../../../../../lib/server/deps';
+import { assertNotProduction, isProductionEnv, isProductionFakeAllowed } from '../../../../../lib/server/payments/fake';
 import { jsonBody } from '../../../../../lib/server/http';
 import { handlePaymentEvent } from '../../../../../lib/server/payment-handler';
 import { firestoreRepo, SlotLostError } from '../../../../../lib/server/firestore-repo';
@@ -10,9 +11,10 @@ import type { PaymentEvent } from '../../../../../lib/server/payments/types';
 import type { RequestHandler } from './$types';
 
 function assertAvailable() {
-	if (!isFakePayments() || process.env.VERCEL_ENV === 'production' || process.env.NODE_ENV === 'production') {
+	if (!isFakePayments() || (isProductionEnv() && !isProductionFakeAllowed())) {
 		throw error(404, 'not found');
 	}
+	assertNotProduction(); // aqui so loga o aviso quando liberado em producao
 }
 
 async function findPaymentAndBooking(id: string) {
@@ -58,6 +60,7 @@ export const GET: RequestHandler = async ({ request, params }) => {
 	}
 
 	return json({
+		productionTestMode: isProductionEnv(),
 		providerId: payment.providerId,
 		bookingId: payment.bookingId,
 		serviceType: booking.serviceType,

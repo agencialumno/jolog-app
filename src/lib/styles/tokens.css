@@ -34,9 +34,23 @@ body {
 	color: var(--color-text);
 	font-family: var(--font-body);
 }
+/* rede de seguranca; as causas de estouro sao corrigidas nos componentes */
+html,
 body {
+	overflow-x: clip;
+}
+body {
+	/* textos longos (Pix, e-mails, enderecos) quebram e nao alargam flex/grid */
+	overflow-wrap: anywhere;
 	background: var(--gradient-bg);
 	background-attachment: fixed;
+}
+/* rotulos curtos nao podem encolher ate quebrar letra por letra */
+button,
+a.btn,
+.badge,
+.tag {
+	overflow-wrap: break-word;
 }
 h1,
 h2,
@@ -82,6 +96,9 @@ button:disabled {
 input,
 select,
 textarea {
+	/* sem isso o campo mantem a largura intrinseca e empurra o container */
+	min-width: 0;
+	max-width: 100%;
 	min-height: 48px;
 	padding: 0 14px;
 	border: 1.5px solid var(--color-border);

@@ -74,6 +74,11 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // Auditoria de acoes do admin: escrita e leitura so pelo servidor.
+    match /adminAudit/{entryId} {
+      allow read, write: if false;
+    }
+
     // paymentEvents e slotLocks: sem regra = so o servidor.
     match /{document=**} {
       allow read, write: if false;

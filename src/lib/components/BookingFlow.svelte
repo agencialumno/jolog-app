@@ -354,6 +354,7 @@
 	}
 	.property-details {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 2px;
 		flex: 1;
 		min-width: 0;
@@ -411,10 +412,12 @@
 	}
 	.pane {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 12px;
 		padding-bottom: 8px;
 	}
 	.bedrooms-selector {
+		flex-wrap: wrap;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
@@ -465,6 +468,7 @@
 	}
 	.field {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 6px;
 		font-weight: 600;
 		font-size: 14px;
@@ -514,7 +518,7 @@
 	}
 	.grid {
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 8px;
 	}
 	.slot {
@@ -553,7 +557,7 @@
 	}
 	.sum {
 		display: grid;
-		grid-template-columns: auto 1fr;
+		grid-template-columns: auto minmax(0, 1fr);
 		gap: 8px 14px;
 		margin: 0;
 	}
@@ -565,6 +569,7 @@
 		font-weight: 600;
 	}
 	.bar {
+		flex-wrap: wrap;
 		position: sticky;
 		bottom: 0;
 		display: flex;
@@ -577,13 +582,16 @@
 		border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 	}
 	.tot {
+		min-width: max-content;
 		flex: 1;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 	}
 	.tot small {
 		color: var(--color-muted);
 	}
 	.tot b {
+		white-space: nowrap;
 		font-size: 20px;
 		color: var(--color-primary);
 	}

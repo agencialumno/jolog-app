@@ -241,10 +241,13 @@
 <style>
 	.pedidos {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 16px;
 	}
 
 	.pedidos-header {
+		flex-wrap: wrap;
+		gap: 8px;
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
@@ -276,6 +279,7 @@
 
 	.skeleton-list {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 12px;
 	}
 	.skeleton-card {
@@ -317,10 +321,12 @@
 
 	.order-list {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 12px;
 	}
 	.order-card {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 10px;
 		padding: 16px;
 		border-radius: var(--radius);
@@ -392,6 +398,7 @@
 
 	.order-mid {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 6px;
 		font-size: 0.88rem;
 		color: var(--color-muted);
